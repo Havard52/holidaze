@@ -2,7 +2,13 @@
 
 Holidaze is an accommodation booking website developed as part of Project Exam 2 at Noroff. The application allows users to discover and book accommodation, while venue managers can create and manage their own venues.
 
-## Features
+## Portfolio 2 Improvements
+
+Based on feedback from Project Exam 2:
+
+- Fixed Netlify routing and page refresh issues.
+- Added a page title and meta description.
+- Improved code git add.with Prettier.
 
 ### Customers
 
