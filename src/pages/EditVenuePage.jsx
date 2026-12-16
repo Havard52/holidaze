@@ -30,16 +30,14 @@ function EditVenuePage() {
         const venues = await getMyVenues(
           user.name,
           user.accessToken,
-          user.apiKey
+          user.apiKey,
         );
 
-        const selectedVenue = venues.find(
-          (venue) => venue.id === id
-        );
+        const selectedVenue = venues.find((venue) => venue.id === id);
 
         if (!selectedVenue) {
           throw new Error(
-            "Venue not found or you do not have permission to edit it."
+            "Venue not found or you do not have permission to edit it.",
           );
         }
 
@@ -50,10 +48,12 @@ function EditVenuePage() {
         if (active) {
           setError(error.message);
         }
-         } finally {
+      } finally {
         if (active) {
           setIsLoading(false);
-        }}}
+        }
+      }
+    }
 
     loadVenue();
 
@@ -62,31 +62,23 @@ function EditVenuePage() {
     };
   }, [id, user, isAuthenticated]);
 
-
-     async function handleUpdateVenue(venueData) {
+  async function handleUpdateVenue(venueData) {
     setError("");
     setIsSaving(true);
 
-     try {
+    try {
       const updatedData = {
         ...venueData,
-        media: [
-          ...venueData.media,
-          ...(venue.media ?? []).slice(1),
-        ],
+        media: [...venueData.media, ...(venue.media ?? []).slice(1)],
         location: {
           ...venue.location,
           ...venueData.location,
-        },};
+        },
+      };
 
-      await updateVenue(
-        id,
-        updatedData,
-        user.accessToken,
-        user.apiKey
-      );
+      await updateVenue(id, updatedData, user.accessToken, user.apiKey);
 
-     navigate("/manager");
+      navigate("/manager");
     } catch (error) {
       setError(error.message);
     } finally {
@@ -94,15 +86,16 @@ function EditVenuePage() {
     }
   }
 
-
   if (!isAuthenticated || !user?.venueManager || !user?.apiKey) {
     return (
       <main>
-        <p>You must be logged in as a venue manager if you want to edit venue.</p>
+        <p>
+          You must be logged in as a venue manager if you want to edit venue.
+        </p>
         <Link to="/login">Log in</Link>
       </main>
-    );}
-
+    );
+  }
 
   if (isLoading) {
     return <p>Loading venue...</p>;
@@ -114,7 +107,8 @@ function EditVenuePage() {
         <p role="alert">{error || "Venue not found."}</p>
         <Link to="/manager">Back to dashboard</Link>
       </main>
-    );}
+    );
+  }
 
   return (
     <main>
@@ -133,6 +127,7 @@ function EditVenuePage() {
         submitLabel="Save changes"
       />
     </main>
-    );}
+  );
+}
 
 export default EditVenuePage;

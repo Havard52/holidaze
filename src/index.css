@@ -1,7 +1,6 @@
-
 /* Holidaze CCS */
 
-:root { 
+:root {
   /* Colors */
   --color-primary: #205c46;
   --color-primary-hover: #174535;
@@ -16,7 +15,6 @@
   /* Fonts */
   --font-heading: "Manrope", sans-serif;
   --font-body: "Inter", sans-serif;
-
 
   --radius-sm: 6px;
   --radius-md: 12px;
@@ -43,8 +41,6 @@
   --transition: 0.2s ease;
 }
 
-
-
 /* =========================
    Global styles
    ========================= */
@@ -61,7 +57,10 @@ body {
   line-height: 1.6;
 }
 
-h1,h2,h3,h4 {
+h1,
+h2,
+h3,
+h4 {
   font-family: var(--font-heading);
   line-height: 1.2;
   font-weight: 700;
@@ -71,10 +70,9 @@ h1 {
   font-size: clamp(2rem, 4vw, 3rem);
 }
 
-
 h2 {
   font-size: clamp(1.5rem, 3vw, 2rem);
-    }
+}
 
 h3 {
   font-size: 1.25rem;
@@ -94,7 +92,10 @@ a {
   color: var(--color-primary);
 }
 
-button,input,textarea,select {
+button,
+input,
+textarea,
+select {
   font: inherit;
 }
 
@@ -111,7 +112,6 @@ button:disabled {
   outline-offset: 3px;
 }
 
-
 .venue-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -121,9 +121,7 @@ button:disabled {
   width: 100%;
   height: 220px;
   object-fit: cover;
-
 }
-
 
 /* Header */
 
@@ -156,7 +154,6 @@ button:disabled {
 .logout-button:hover {
   background-color: var(--color-primary-hover);
 }
-
 
 .site-header {
   background-color: #ffffff;
@@ -226,7 +223,6 @@ button:disabled {
   background-color: #174535;
 }
 
-
 /* Search bar */
 
 .search-bar {
@@ -257,7 +253,7 @@ button:disabled {
   border: none;
   background: transparent;
   font: inherit;
-  }
+}
 
 .search-input:focus-visible {
   outline: 2px solid #205c46;
@@ -278,7 +274,6 @@ button:disabled {
 .search-button:hover {
   background-color: #174535;
 }
-
 
 /* Login and registration */
 
@@ -344,7 +339,6 @@ button:disabled {
   background-color: #174535;
 }
 
-
 .auth-button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
@@ -352,13 +346,13 @@ button:disabled {
 
 .auth-footer {
   text-align: center;
-   margin-top: 1.5rem;
+  margin-top: 1.5rem;
   font-size: 0.9rem;
 }
 
 .auth-footer a {
   color: #205c46;
-    font-weight: 600;
+  font-weight: 600;
 }
 
 .auth-checkbox {
@@ -370,7 +364,6 @@ button:disabled {
 .auth-checkbox label {
   margin: 0;
 }
-
 
 /* Calendar */
 
@@ -389,7 +382,6 @@ button:disabled {
   max-width: 650px;
 }
 
-
 .calendar-grid > strong {
   text-align: center;
   padding: 0.5rem 0;
@@ -402,7 +394,6 @@ button:disabled {
   border-radius: 5px;
 }
 
-
 .calendar-day.booked {
   background-color: #f8caca;
   color: #842020;
@@ -413,7 +404,6 @@ button:disabled {
   color: #555;
 }
 
-
 .calendar-day {
   cursor: pointer;
   background: white;
@@ -423,7 +413,6 @@ button:disabled {
 .calendar-day:disabled {
   cursor: not-allowed;
 }
-
 
 .calendar-day.selected {
   background: #205c46;
@@ -436,11 +425,10 @@ button:disabled {
   border-color: #205c46;
 }
 
-
 .calendar-day.booked {
   background: #f8caca;
   color: #842020;
-  }
+}
 
 .calendar-day.past {
   background: #e5e7eb;
@@ -451,13 +439,9 @@ button:disabled {
   margin-top: 1.5rem;
 }
 
-
 .booking-grid {
   display: grid;
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(min(100%, 280px), 1fr)
-  );
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 1.5rem;
   margin-top: 2rem;
 }
@@ -531,10 +515,7 @@ button:disabled {
 
 .manager-grid {
   display: grid;
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(min(100%, 280px), 1fr)
-  );
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 1.5rem;
   margin-top: 2rem;
 }
@@ -590,12 +571,12 @@ button:disabled {
   border: 1px solid #ddd;
   border-radius: 5px;
   padding: 1rem;
-  }
+}
 
 .venue-form .amenity-option {
   display: flex;
   align-items: center;
-   gap: 0.5rem;
+  gap: 0.5rem;
 }
 
 .manager-actions {
@@ -624,12 +605,11 @@ button:disabled {
   padding: 0.5rem 1rem;
   border: 1px solid #b91c1c;
   border-radius: 5px;
-    background-color: white;
+  background-color: white;
   color: #b91c1c;
   cursor: pointer;
   font: inherit;
 }
-
 
 .delete-button:hover:not(:disabled) {
   background-color: #b91c1c;
@@ -649,13 +629,9 @@ button:disabled {
   margin: 1rem 0;
 }
 
-
 .booking-summary {
   display: grid;
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(150px, 1fr)
-  );
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 1rem;
   margin: 2rem 0;
 }
@@ -716,16 +692,15 @@ button:disabled {
   font-weight: bold;
 }
 
-  .booking-status.upcoming {
-    background-color: #dbeafe;
-    color: #1e40af;
-  }
+.booking-status.upcoming {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
 
 .booking-status.ongoing {
   background-color: #dcfce7;
   color: #166534;
 }
-
 
 .booking-status.completed {
   background-color: #e5e7eb;
@@ -742,4 +717,5 @@ button:disabled {
 
   .header-navigation {
     gap: 1rem;
-  }}
+  }
+}

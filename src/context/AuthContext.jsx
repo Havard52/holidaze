@@ -8,7 +8,8 @@ function readStoredUser() {
     return storedUser ? JSON.parse(storedUser) : null;
   } catch {
     return null;
-  }}
+  }
+}
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(readStoredUser);
@@ -18,14 +19,10 @@ export function AuthProvider({ children }) {
       ...userData,
     };
 
-    localStorage.setItem(
-      "holidaze_user",
-      JSON.stringify(session)
-    );
+    localStorage.setItem("holidaze_user", JSON.stringify(session));
 
     setUser(session);
   }
-
 
   function logout() {
     localStorage.removeItem("holidaze_user");
@@ -38,14 +35,10 @@ export function AuthProvider({ children }) {
       ...profileData,
     };
 
-    localStorage.setItem(
-      "holidaze_user",
-      JSON.stringify(updatedUser)
-    );
+    localStorage.setItem("holidaze_user", JSON.stringify(updatedUser));
 
     setUser(updatedUser);
   }
-
 
   return (
     <AuthContext.Provider
@@ -59,13 +52,15 @@ export function AuthProvider({ children }) {
     >
       {children}
     </AuthContext.Provider>
-  );}
+  );
+}
 
-export function useAuth () {
+export function useAuth() {
   const context = useContext(AuthContext);
 
   if (!context) {
     throw new Error("useAuth must be used inside AuthProvider");
   }
 
-  return context;}
+  return context;
+}

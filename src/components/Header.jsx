@@ -34,9 +34,7 @@ function Header() {
 
               <Link to="/profile">My profile</Link>
 
-              {user.venueManager && (
-                <Link to="/manager">Manage venues</Link>
-              )}
+              {user.venueManager && <Link to="/manager">Manage venues</Link>}
 
               <Link to="/my-bookings">My bookings</Link>
 

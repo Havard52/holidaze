@@ -5,12 +5,7 @@ function VenueCard({ venue }) {
 
   return (
     <article>
-      {image && (
-        <img
-          src={image.url}
-          alt={image.alt || venue.name}
-        />
-      )}
+      {image && <img src={image.url} alt={image.alt || venue.name} />}
       <h3>{venue.name}</h3>
 
       <p>
@@ -21,10 +16,9 @@ function VenueCard({ venue }) {
         <strong>Rating:</strong> {venue.rating} / 5
       </p>
 
-      <Link to={`/venues/${venue.id}`}>
-        View venue
-      </Link>
+      <Link to={`/venues/${venue.id}`}>View venue</Link>
     </article>
-  );}
+  );
+}
 
 export default VenueCard;

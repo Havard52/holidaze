@@ -27,7 +27,8 @@ function BookingCalendar({ bookings = [], onDateChange }) {
       end.setHours(0, 0, 0, 0);
 
       return date >= start && date < end;
-    });}
+    });
+  }
 
   function hasBookingConflict(start, end) {
     return bookings.some((booking) => {
@@ -38,36 +39,41 @@ function BookingCalendar({ bookings = [], onDateChange }) {
       bookedEnd.setHours(0, 0, 0, 0);
 
       return start < bookedEnd && end > bookedStart;
-    });}
+    });
+  }
 
   function handleDateClick(date) {
     setError("");
 
     if (date < today || isBooked(date)) {
-      return;}
+      return;
+    }
 
     if (!checkIn || checkOut || date <= checkIn) {
       setCheckIn(date);
       setCheckOut(null);
       onDateChange?.({ dateFrom: date, dateTo: null });
-      return;}
+      return;
+    }
 
     if (hasBookingConflict(checkIn, date)) {
       setError("These dates include an existing booking.");
-      return;}
+      return;
+    }
 
     setCheckOut(date);
-    onDateChange?.({ dateFrom: checkIn, dateTo: date });}
+    onDateChange?.({ dateFrom: checkIn, dateTo: date });
+  }
 
   function changeMonth(amount) {
-    setCurrentMonth(new Date(year, month + amount, 1));}
+    setCurrentMonth(new Date(year, month + amount, 1));
+  }
 
   function formatDate(date) {
-    return date?.toLocaleDateString("en-GB") || "Not selected";}
+    return date?.toLocaleDateString("en-GB") || "Not selected";
+  }
 
-  const days = Array.from(
-    { length: daysInMonth },
-    (_, index) => index + 1);
+  const days = Array.from({ length: daysInMonth }, (_, index) => index + 1);
 
   return (
     <section aria-labelledby="availability-heading">
@@ -77,10 +83,7 @@ function BookingCalendar({ bookings = [], onDateChange }) {
         <button
           type="button"
           onClick={() => changeMonth(-1)}
-          disabled={
-            year === today.getFullYear() &&
-            month === today.getMonth()
-          }
+          disabled={year === today.getFullYear() && month === today.getMonth()}
         >
           Previous
         </button>
@@ -98,11 +101,9 @@ function BookingCalendar({ bookings = [], onDateChange }) {
       </div>
 
       <div className="calendar-grid">
-        {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(
-          (day) => (
-            <strong key={day}>{day}</strong>
-          )
-        )}
+        {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((day) => (
+          <strong key={day}>{day}</strong>
+        ))}
 
         {Array.from({ length: startOffset }, (_, index) => (
           <span key={`empty-${index}`} />
@@ -113,17 +114,12 @@ function BookingCalendar({ bookings = [], onDateChange }) {
           const booked = isBooked(date);
           const past = date < today;
 
-          const selectedStart =
-            checkIn?.getTime() === date.getTime();
+          const selectedStart = checkIn?.getTime() === date.getTime();
 
-          const selectedEnd =
-            checkOut?.getTime() === date.getTime();
+          const selectedEnd = checkOut?.getTime() === date.getTime();
 
           const inRange =
-            checkIn &&
-            checkOut &&
-            date > checkIn &&
-            date < checkOut;
+            checkIn && checkOut && date > checkIn && date < checkOut;
 
           return (
             <button
@@ -137,25 +133,29 @@ function BookingCalendar({ bookings = [], onDateChange }) {
                 selectedStart || selectedEnd ? "selected" : ""
               } ${inRange ? "in-range" : ""}`}
               aria-label={`${date.toLocaleDateString("en-GB")}: ${
-                past
-                  ? "Past date"
-                  : booked
-                    ? "Booked"
-                    : "Available"}`}
+                past ? "Past date" : booked ? "Booked" : "Available"
+              }`}
 
               aria-pressed={Boolean(selectedStart || selectedEnd)}
             >
               {day}
-            </button>);})}
+            </button>
+          );
+        })}
       </div>
 
       <div className="booking-selection">
-        <p><strong>Check-in:</strong> {formatDate(checkIn)}</p>
-        <p><strong>Check-out:</strong> {formatDate(checkOut)}</p>
+        <p>
+          <strong>Check-in:</strong> {formatDate(checkIn)}
+        </p>
+        <p>
+          <strong>Check-out:</strong> {formatDate(checkOut)}
+        </p>
       </div>
 
       {error && <p role="alert">{error}</p>}
     </section>
-  );}
+  );
+}
 
 export default BookingCalendar;

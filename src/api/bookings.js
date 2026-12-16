@@ -13,7 +13,6 @@ export async function createBooking(bookingData, accessToken, apiKey) {
 
   const result = await response.json();
 
-  
   if (!response.ok) {
     const message =
       result.errors?.map((error) => error.message).join(", ") ||
@@ -22,8 +21,8 @@ export async function createBooking(bookingData, accessToken, apiKey) {
     throw new Error(message);
   }
 
-  return result.data;}
-
+  return result.data;
+}
 
 export async function getMyBookings(name, accessToken, apiKey) {
   const bookings = [];
@@ -37,15 +36,16 @@ export async function getMyBookings(name, accessToken, apiKey) {
           Authorization: `Bearer ${accessToken}`,
           "X-Noroff-API-Key": apiKey,
         },
-      });
+      },
+    );
 
     const result = await response.json();
 
     if (!response.ok) {
       throw new Error(
-        result.errors?.[0]?.message ||
-          "Could not fetch bookings."
-      );}
+        result.errors?.[0]?.message || "Could not fetch bookings.",
+      );
+    }
 
     bookings.push(...result.data);
     page = result.meta?.nextPage;
@@ -61,16 +61,15 @@ export async function getBooking(id, accessToken, apiKey) {
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "X-Noroff-API-Key": apiKey,
-      },   });
+      },
+    },
+  );
 
-    const result = await response.json();
+  const result = await response.json();
 
-    if (!response.ok) {
-      throw new Error(
-        result.errors?.[0]?.message ||
-          "Could not fetch booking."
-      );}
+  if (!response.ok) {
+    throw new Error(result.errors?.[0]?.message || "Could not fetch booking.");
+  }
 
   return result.data;
 }
-

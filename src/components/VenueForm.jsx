@@ -54,7 +54,7 @@ function VenueForm({
       return;
     }
 
-const imageUrl = formData.imageUrl.trim();
+    const imageUrl = formData.imageUrl.trim();
 
     if (imageUrl) {
       try {
@@ -110,7 +110,6 @@ const imageUrl = formData.imageUrl.trim();
         />
       </div>
 
-
       <div>
         <label htmlFor="description">Description</label>
         <textarea
@@ -149,7 +148,7 @@ const imageUrl = formData.imageUrl.trim();
           onChange={handleChange}
           required
         />
-    </div>
+      </div>
 
       <div>
         <label htmlFor="imageUrl">Image URL</label>
@@ -162,7 +161,6 @@ const imageUrl = formData.imageUrl.trim();
         />
       </div>
 
-
       <div>
         <label htmlFor="imageAlt">Image description</label>
         <input
@@ -174,7 +172,7 @@ const imageUrl = formData.imageUrl.trim();
         />
       </div>
 
-     <div>
+      <div>
         <label htmlFor="city">City</label>
         <input
           id="city"
@@ -184,7 +182,7 @@ const imageUrl = formData.imageUrl.trim();
         />
       </div>
 
-         <div>
+      <div>
         <label htmlFor="country">Country</label>
         <input
           id="country"
@@ -197,19 +195,17 @@ const imageUrl = formData.imageUrl.trim();
       <fieldset>
         <legend>Amenities</legend>
 
-        {["wifi", "parking", "breakfast", "pets"].map(
-          (amenity) => (
-            <label className="amenity-option" key={amenity}>
-              <input
-                type="checkbox"
-                name={amenity}
-                checked={formData[amenity]}
-                onChange={handleChange}
-              />
-              {amenity.charAt(0).toUpperCase() +
-                amenity.slice(1)}
-            </label>
-          ))}
+        {["wifi", "parking", "breakfast", "pets"].map((amenity) => (
+          <label className="amenity-option" key={amenity}>
+            <input
+              type="checkbox"
+              name={amenity}
+              checked={formData[amenity]}
+              onChange={handleChange}
+            />
+            {amenity.charAt(0).toUpperCase() + amenity.slice(1)}
+          </label>
+        ))}
       </fieldset>
 
       {error && <p role="alert">{error}</p>}
@@ -218,6 +214,7 @@ const imageUrl = formData.imageUrl.trim();
         {isLoading ? "Saving..." : submitLabel}
       </button>
     </form>
-  );}
+  );
+}
 
 export default VenueForm;

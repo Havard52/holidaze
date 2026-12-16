@@ -20,7 +20,8 @@ function RegisterPage() {
     setFormData((previousData) => ({
       ...previousData,
       [name]: type === "checkbox" ? checked : value,
-    }));}
+    }));
+  }
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -55,80 +56,82 @@ function RegisterPage() {
       setError(error.message);
     } finally {
       setIsLoading(false);
-    }}
+    }
+  }
 
   return (
     <main className="auth-page">
-  <div className="auth-card">
-      <h1>Create an account</h1>
+      <div className="auth-card">
+        <h1>Create an account</h1>
 
-      <form className="auth-form"  onSubmit={handleSubmit}>
-        <div>
-          <label htmlFor="name">Username</label>
-          <input
-            id="name"
-            name="name"
-            type="text"
-            value={formData.name}
-            onChange={handleChange}
-            required
-            minLength={3}
-            maxLength={20}
-          />
-        </div>
-
-        <div>
-          <label htmlFor="email">Email</label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            value={formData.email}
-            onChange={handleChange}
-            required
-          />
-        </div>
-
-        <div>
-          <label htmlFor="password">Password</label>
-          <input
-            id="password"
-            name="password"
-            type="password"
-            value={formData.password}
-            onChange={handleChange}
-            required
-            minLength={8}
-          />
-        </div>
-
-        <div>
-          <label htmlFor="venueManager">
+        <form className="auth-form" onSubmit={handleSubmit}>
+          <div>
+            <label htmlFor="name">Username</label>
             <input
-              id="venueManager"
-              name="venueManager"
-              type="checkbox"
-              checked={formData.venueManager}
+              id="name"
+              name="name"
+              type="text"
+              value={formData.name}
               onChange={handleChange}
+              required
+              minLength={3}
+              maxLength={20}
             />
-            Register as a Venue Manager
-          </label>
-        </div>
+          </div>
 
-        {error && <p role="alert">{error}</p>}
+          <div>
+            <label htmlFor="email">Email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              value={formData.email}
+              onChange={handleChange}
+              required
+            />
+          </div>
 
-        {success && <p role="status">{success}</p>}
+          <div>
+            <label htmlFor="password">Password</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              value={formData.password}
+              onChange={handleChange}
+              required
+              minLength={8}
+            />
+          </div>
 
-        <button className="auth-button" type="submit" disabled={isLoading}>
-          {isLoading ? "Creating account..." : "Register"}
-        </button>
-      </form>
+          <div>
+            <label htmlFor="venueManager">
+              <input
+                id="venueManager"
+                name="venueManager"
+                type="checkbox"
+                checked={formData.venueManager}
+                onChange={handleChange}
+              />
+              Register as a Venue Manager
+            </label>
+          </div>
 
-      <p className="auth-footer">
-        Do you already have an account? <Link to="/login">Log in</Link>
-      </p>
+          {error && <p role="alert">{error}</p>}
+
+          {success && <p role="status">{success}</p>}
+
+          <button className="auth-button" type="submit" disabled={isLoading}>
+            {isLoading ? "Creating account..." : "Register"}
+          </button>
+        </form>
+
+        <p className="auth-footer">
+          Do you already have an account? <Link to="/login">Log in</Link>
+        </p>
       </div>
     </main>
-  );}
+  );
+}
 
 export default RegisterPage;

@@ -16,7 +16,6 @@ function HomePage() {
       setIsLoading(true);
       setError("");
 
-      
       try {
         const data = searchQuery
           ? await searchVenues(searchQuery)
@@ -36,13 +35,11 @@ function HomePage() {
       }
     }
 
-
     loadVenues();
     return () => {
       active = false;
     };
   }, [searchQuery]);
-
 
   return (
     <main>
@@ -55,9 +52,7 @@ function HomePage() {
 
       <section>
         <h2>
-          {searchQuery
-            ? `Search results for "${searchQuery}"`
-            : "Venues"}
+          {searchQuery ? `Search results for "${searchQuery}"` : "Venues"}
         </h2>
 
         {isLoading && <p>Loading venues...</p>}
@@ -77,6 +72,7 @@ function HomePage() {
         )}
       </section>
     </main>
- );}
+  );
+}
 
 export default HomePage;

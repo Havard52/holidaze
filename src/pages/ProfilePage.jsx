@@ -6,13 +6,9 @@ import { updateProfile } from "../api/profiles";
 function ProfilePage() {
   const { user, isAuthenticated, updateUser } = useAuth();
 
-  const [avatarUrl, setAvatarUrl] = useState(
-    user?.avatar?.url || ""
-  );
+  const [avatarUrl, setAvatarUrl] = useState(user?.avatar?.url || "");
 
-  const [avatarAlt, setAvatarAlt] = useState(
-    user?.avatar?.alt || ""
-  );
+  const [avatarAlt, setAvatarAlt] = useState(user?.avatar?.alt || "");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
@@ -37,9 +33,10 @@ function ProfilePage() {
           avatar: {
             url: avatarUrl.trim(),
             alt: avatarAlt.trim(),
-          },},
+          },
+        },
         user.accessToken,
-        user.apiKey
+        user.apiKey,
       );
 
       updateUser({
@@ -51,7 +48,8 @@ function ProfilePage() {
       setError(error.message);
     } finally {
       setIsLoading(false);
-    }}
+    }
+  }
 
   if (!isAuthenticated || !user?.apiKey) {
     return (
@@ -60,7 +58,8 @@ function ProfilePage() {
         <p>Please log in to view your profile.</p>
         <Link to="/login">Log in</Link>
       </main>
-    );}
+    );
+  }
 
   return (
     <main>
@@ -92,26 +91,20 @@ function ProfilePage() {
               id="avatar-url"
               type="url"
               value={avatarUrl}
-              onChange={(event) =>
-                setAvatarUrl(event.target.value)
-              }
+              onChange={(event) => setAvatarUrl(event.target.value)}
               placeholder="https://example.com/image.jpg"
               required
             />
           </div>
 
           <div>
-            <label htmlFor="avatar-alt">
-              Image description
-            </label>
+            <label htmlFor="avatar-alt">Image description</label>
 
             <input
               id="avatar-alt"
               type="text"
               value={avatarAlt}
-              onChange={(event) =>
-                setAvatarAlt(event.target.value)
-              }
+              onChange={(event) => setAvatarAlt(event.target.value)}
               maxLength={119}
               placeholder="Describe your profile picture"
             />
@@ -126,6 +119,7 @@ function ProfilePage() {
         </form>
       </section>
     </main>
-  );}
+  );
+}
 
 export default ProfilePage;

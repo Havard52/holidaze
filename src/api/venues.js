@@ -12,28 +12,29 @@ export async function getVenues() {
 
 export async function getVenue(id) {
   const response = await fetch(
-    `${API_BASE_URL}/holidaze/venues/${encodeURIComponent(id)}?_bookings=true`);
+    `${API_BASE_URL}/holidaze/venues/${encodeURIComponent(id)}?_bookings=true`,
+  );
 
   if (!response.ok) {
-    throw new Error("Could not fetch venue");}
+    throw new Error("Could not fetch venue");
+  }
 
   const result = await response.json();
   return result.data;
 }
 
-export async function searchVenues(query){
-      const response = await fetch(
-    `${API_BASE_URL}/holidaze/venues/search?q=${encodeURIComponent(query)}`
-   );
+export async function searchVenues(query) {
+  const response = await fetch(
+    `${API_BASE_URL}/holidaze/venues/search?q=${encodeURIComponent(query)}`,
+  );
 
   if (!response.ok) {
     throw new Error("Could not search the venues");
- }
+  }
 
   const result = await response.json();
   return result.data;
 }
-
 
 export async function getMyVenues(name, accessToken, apiKey) {
   const venues = [];
@@ -46,15 +47,17 @@ export async function getMyVenues(name, accessToken, apiKey) {
         headers: {
           Authorization: `Bearer ${accessToken}`,
           "X-Noroff-API-Key": apiKey,
-        },});
+        },
+      },
+    );
 
     const result = await response.json();
 
     if (!response.ok) {
       throw new Error(
-        result.errors?.[0]?.message ||
-          "Could not fetch your venues."
-      );}
+        result.errors?.[0]?.message || "Could not fetch your venues.",
+      );
+    }
 
     venues.push(...result.data);
     page = result.meta?.nextPage;
@@ -64,37 +67,31 @@ export async function getMyVenues(name, accessToken, apiKey) {
 }
 
 export async function createVenue(venueData, accessToken, apiKey) {
-  const response = await fetch(
-    `${API_BASE_URL}/holidaze/venues`,
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${accessToken}`,
-        "X-Noroff-API-Key": apiKey,
-      },
-      body: JSON.stringify(venueData),
-    });
+  const response = await fetch(`${API_BASE_URL}/holidaze/venues`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${accessToken}`,
+      "X-Noroff-API-Key": apiKey,
+    },
+    body: JSON.stringify(venueData),
+  });
 
   const result = await response.json();
 
   if (!response.ok) {
     throw new Error(
       result.errors?.map((error) => error.message).join(", ") ||
-        "Could not create venue."
-    );}
+        "Could not create venue.",
+    );
+  }
 
   return result.data;
 }
 
 //update venue
 
-export async function updateVenue(
-  id,
-  venueData,
-  accessToken,
-  apiKey
-) {
+export async function updateVenue(id, venueData, accessToken, apiKey) {
   const response = await fetch(
     `${API_BASE_URL}/holidaze/venues/${encodeURIComponent(id)}`,
     {
@@ -105,15 +102,17 @@ export async function updateVenue(
         "X-Noroff-API-Key": apiKey,
       },
       body: JSON.stringify(venueData),
-    });
+    },
+  );
 
   const result = await response.json();
 
   if (!response.ok) {
     throw new Error(
       result.errors?.map((error) => error.message).join(", ") ||
-        "Could not update venue."
-    );}
+        "Could not update venue.",
+    );
+  }
 
   return result.data;
 }
@@ -128,12 +127,16 @@ export async function deleteVenue(id, accessToken, apiKey) {
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "X-Noroff-API-Key": apiKey,
-      },});
+      },
+    },
+  );
 
   if (!response.ok) {
     const result = await response.json().catch(() => null);
 
     throw new Error(
       result?.errors?.map((error) => error.message).join(", ") ||
-        "Could not delete venue."
-    );}}
+        "Could not delete venue.",
+    );
+  }
+}

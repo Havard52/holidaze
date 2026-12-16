@@ -16,11 +16,7 @@ function CreateVenuePage() {
     setIsLoading(true);
 
     try {
-      await createVenue(
-        venueData,
-        user.accessToken,
-        user.apiKey
-      );
+      await createVenue(venueData, user.accessToken, user.apiKey);
 
       navigate("/manager");
     } catch (error) {
@@ -28,17 +24,16 @@ function CreateVenuePage() {
     } finally {
       setIsLoading(false);
     }
-}
+  }
 
-  
-    if (!isAuthenticated || !user?.venueManager || !user?.apiKey) {
+  if (!isAuthenticated || !user?.venueManager || !user?.apiKey) {
     return (
       <main>
         <p>You must be logged in as a venue manager.</p>
         <Link to="/login">Log in</Link>
       </main>
-    );}
-
+    );
+  }
 
   return (
     <main>
@@ -55,6 +50,7 @@ function CreateVenuePage() {
         submitLabel="Create venue"
       />
     </main>
-  );}
+  );
+}
 
 export default CreateVenuePage;

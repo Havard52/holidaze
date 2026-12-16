@@ -29,69 +29,71 @@ function LoginPage() {
     setError("");
     setIsLoading(true);
 
-try {
+    try {
+      const userData = await loginUser(formData);
+      const apiKey = await createApiKey(userData.accessToken);
 
-  const userData = await loginUser(formData);
-  const apiKey = await createApiKey(userData.accessToken);
+      login({
+        ...userData,
+        apiKey,
+      });
 
-  login({
-    ...userData,
-    apiKey,
-  });
-
-  navigate("/");
-} catch (error) {
-  setError(error.message);
-} finally {
-  setIsLoading(false);
-}}
+      navigate("/");
+    } catch (error) {
+      setError(error.message);
+    } finally {
+      setIsLoading(false);
+    }
+  }
 
   return (
     <main className="auth-page">
       <div className="auth-card">
-      <h1>Log in to Holidaze</h1>
+        <h1>Log in to Holidaze</h1>
 
-      <form  className="auth-form" onSubmit={handleSubmit}>
-        <div>
-          <label htmlFor="email">Email</label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            value={formData.email}
-            onChange={handleChange}
-            required
-          />
-        </div>
+        <form className="auth-form" onSubmit={handleSubmit}>
+          <div>
+            <label htmlFor="email">Email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              value={formData.email}
+              onChange={handleChange}
+              required
+            />
+          </div>
 
-        <div>
-          <label htmlFor="password">Password</label>
-          <input
-            id="password"
-            name="password"
-            type="password"
-            autoComplete="current-password"
-            value={formData.password}
-            onChange={handleChange}
-            required
-          />
-        </div>
+          <div>
+            <label htmlFor="password">Password</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autoComplete="current-password"
+              value={formData.password}
+              onChange={handleChange}
+              required
+            />
+          </div>
 
-        {error && <p role="alert">{error}</p>}
+          {error && <p role="alert">{error}</p>}
 
-        <button className="auth-button" type="submit" disabled={isLoading}>
-          {isLoading ? "Logging in..." : "Log in"}
-        </button>
-      </form>
+          <button className="auth-button" type="submit" disabled={isLoading}>
+            {isLoading ? "Logging in..." : "Log in"}
+          </button>
+        </form>
 
-      <p>
-        Don't have an account? <Link className="auth-footer" to="/register">
-          Register
-        </Link>
-      </p>
+        <p>
+          Don't have an account?{" "}
+          <Link className="auth-footer" to="/register">
+            Register
+          </Link>
+        </p>
       </div>
     </main>
-  );}
+  );
+}
 
 export default LoginPage;
